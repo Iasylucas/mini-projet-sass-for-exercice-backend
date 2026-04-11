@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    /* Language & Environment */
+    "target": "ES2022",                // Targets modern Node.js features (e.g., top-level await)
+    "lib": ["ES2022"],                 // Libraries available for the target environment
+    "module": "NodeNext",              // Standard for modern ESM or CJS projects
+    "moduleResolution": "NodeNext",    // Ensures imports match Node.js's resolution rules
+
+    /* Strictness - Critical for Professionals */
+    "strict": true,                    // Enables all strict type-checking options
+    "noUncheckedIndexedAccess": true,  // Prevents errors when accessing potentially undefined array elements
+    "forceConsistentCasingInFileNames": true, // Prevents cross-platform build failures
+
+    /* Emit (Output) */
+    "rootDir": "./src",
+    "outDir": "./dist",                // Redirects output to a build folder
+    "sourceMap": true,                 // Essential for debugging compiled JS back to TS
+    "declaration": true,               // Generates .d.ts files for internal/external libraries
+    "removeComments": true,            // Reduces bundle size by stripping comments in production
+
+    /* Interop & Performance */
+    "esModuleInterop": true,           // Simplifies importing CommonJS modules
+    "skipLibCheck": true,              // Speeds up builds by ignoring errors in node_modules
+    "resolveJsonModule": true,         // Allows importing .json files directly
+    "incremental": true,               // Speeds up subsequent builds by reusing information
+
+    /* Advanced Path Aliases */
+    "baseUrl": ".",                    // Root for non-relative module resolution
+    "paths": {                         // Cleaner imports (e.g., import user from '@services/user')
+      "@/*": ["src/*"]
+    }
+  },
+  "include": ["src/**/*"],             // Only compile source files
+  "exclude": ["node_modules", "dist"]  // Ignore build artifacts and dependencies
+}
