@@ -6,7 +6,7 @@ export const emailSchema = z
   .min(1, "Email is required")
   .max(254, "Email is too long")
   .email("Invalid email format")
-  .transform((val) => val.trim().toLowerCase())
+  .toLowerCase()
 
 export const passwordSchema = z
   .string()

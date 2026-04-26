@@ -12,4 +12,6 @@ export {
   UserResponse,
   AllUsersResponse,
   DeleteResponse,
+  ApiResponse,
+  ApiResult
 } from "@/shared/types/index.js"

@@ -45,7 +45,10 @@ export interface ApiResponse<T> {
 export interface ApiError {
   success: false
   error: string
-  details?: Record<string, any>
+   details?: Array<{ 
+                    field: string;
+                    message: string 
+                  }>
 }
 
 export type ApiResult<T> = ApiResponse<T> | ApiError

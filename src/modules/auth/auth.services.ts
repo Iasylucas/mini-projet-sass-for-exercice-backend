@@ -21,9 +21,9 @@ function generateToken(payload: JWTPayload): string {
 }
 
 // function to formate userResponse
-function formateUserResponse(user: UserSafe): UserSafe {
-    return user
-}
+// function formateUserResponse(user: UserSafe): UserSafe {
+//     return user
+// }
 
 // function to verify if the user exist
 async function verifyIfUserExists(publicId: string): Promise<UserSafe> {
@@ -57,6 +57,7 @@ export const authService = {
                     "This account was deleted. Contact support to reactivate it."
                 )
             }
+            throw new Error("Email already exists")
         }
 
         const hashedPassword = await bcrypt.hash(data.password, 12)
@@ -136,7 +137,7 @@ export const authService = {
     async getAllUsers() {
 
         const users = await prisma.user.findMany({
-            // where: { deletedAt: null },
+            where: { deletedAt: null },
             select: userSafeSelect,
             orderBy: { createdAt: 'desc' }
         })
@@ -159,7 +160,7 @@ export const authService = {
     },
 
     // delete a user by Id
-    async deletedUser(publicId: string): Promise<DeleteResponse> {
+    async deleteUser(publicId: string): Promise<DeleteResponse> {
 
         await verifyIfUserExists(publicId)
 
