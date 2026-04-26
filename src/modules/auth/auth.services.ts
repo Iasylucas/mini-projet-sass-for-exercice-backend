@@ -10,6 +10,7 @@ import {
   AuthResponse,
   JWTPayload,
   userSafeSelect,
+  DeleteResponse,
 } from "./auth.types.js"
 
 // function to generate token
@@ -40,18 +41,26 @@ async function verifyIfUserExists(publicId: string): Promise<UserSafe> {
 
 
 // SERVICE EXPORT
+
 export const authService = {
+    // register a new user
     async register(data : RegisterInput ) {
 
         const existingUser = await prisma.user.findUnique({
-            where: { email: data.email }
+            where: { email: data.email },
+            select: { deletedAt: true }
         })
 
-        if ( existingUser && existingUser.deletedAt ) {
-            throw new Error("This account was deleted. Contact support to reactivate it.")
+        if (existingUser) {
+            if (existingUser.deletedAt) {
+                throw new Error(
+                    "This account was deleted. Contact support to reactivate it."
+                )
+            }
         }
 
         const hashedPassword = await bcrypt.hash(data.password, 12)
+
         try {
             const user = await prisma.user.create({
                 data: {
@@ -59,29 +68,16 @@ export const authService = {
                     password: hashedPassword,
                     name: data.name
                 },
-                select: {
-                    publicId: true,
-                    email: true,
-                    name: true,
-                    createdAt: true
-                }
+                select: userSafeSelect,
             })
 
+            const token = generateToken({
+                publicId: user.publicId,
+                email: user.email
+            })
 
-            const token = jwt.sign(
-                {
-                    publicId: user.publicId,
-                    email: user.email
-                },
-                env.JWT_SECRET,
-                {
-                    expiresIn: "7d"
-                }
-            )
             return {user, token}
-        }
-
-        catch (error) {
+        } catch (error) {
             if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
                 throw new Error("Email already exists");
             }
@@ -89,7 +85,9 @@ export const authService = {
         }
     },
 
-    async login(data: LoginInput) {
+    // login
+
+    async login(data: LoginInput): Promise<AuthResponse> {
 
         const user = await prisma.user.findUnique({
             where : { email: data.email }
@@ -99,25 +97,20 @@ export const authService = {
             throw new Error("Invalid email or password")
         }
 
-        if (user && user.deletedAt) {
+        if (user.deletedAt) {
             throw new Error("Account has been deleted")
         }
 
         const isValidPassword = await bcrypt.compare(data.password, user.password)
+
         if (!isValidPassword) {
             throw new Error("Invalid email or password")
         }
 
-        const token = jwt.sign(
-            {
-                publicId: user.publicId,
-                email: user.email
-            },
-            env.JWT_SECRET,
-            {
-                expiresIn: "7d"
-            }
-        )
+        const token = generateToken({
+            publicId: user.publicId,
+            email: user.email
+        })
 
         return {
             token,
@@ -126,76 +119,58 @@ export const authService = {
                 email: user.email,
                 name: user.name,
                 createdAt: user.createdAt,
+                updatedAt: user.updatedAt,
             }
         }
     },
 
-    async getUserByPublicId(publicId: string) {
+    // get user by publicId
+    async getUserByPublicId(publicId: string): Promise<UserSafe> {
 
-        const user = await prisma.user.findUnique({
-            where: { publicId },
-            select: {
-                    publicId: true,
-                    email: true,
-                    name: true,
-                    createdAt: true,
-                    updatedAt: true,
-            }
-        })
-
-        if (!user) {
-            throw new Error("User not found")
-        }
+        const user = await verifyIfUserExists(publicId)
 
         return user
     },
 
+    // get all users
     async getAllUsers() {
 
         const users = await prisma.user.findMany({
-            where: { deletedAt: null },
-            select: {
-                publicId: true,
-                email: true,
-                name: true,
-                createdAt: true,
-                updatedAt: true
-            },
-            orderBy: {
-                createdAt: 'desc'
-            }
+            // where: { deletedAt: null },
+            select: userSafeSelect,
+            orderBy: { createdAt: 'desc' }
         })
 
         return users
     },
 
-    async updateUserName(publicId: string, data: { name?: string}) {
+    // update user name
+    async updateUserName(publicId: string, data: { name?: string}): Promise<UserSafe> {
 
-        await verifyIfUserExist(publicId)
+        await verifyIfUserExists(publicId)
 
         const updatedUser = await prisma.user.update({
             where: { publicId },
             data: { name: data.name },
-            select: {
-                publicId: true,
-                name: true,
-                updatedAt: true,
-                email: true,
-            }
+            select: userSafeSelect
         })
 
         return updatedUser
     },
 
-    async deletedUser(publicId: string) {
+    // delete a user by Id
+    async deletedUser(publicId: string): Promise<DeleteResponse> {
 
-        await verifyIfUserExist(publicId)
+        await verifyIfUserExists(publicId)
 
-        const deleteUser = await prisma.user.update({
+        await prisma.user.update({
             where: { publicId },
             data: { deletedAt: new Date() }
         })
 
-        return { succes: true }
+        return { 
+            success: true,
+            message: "User deleted successfully"
+        }
     }
 }
