@@ -1,0 +1,81 @@
+import { Prisma } from "@prisma/client"
+import { z } from "zod"
+import { registerSchema, loginSchema } from "@/modules/auth/auth.schema.js"
+
+export const userSafeSelect = {
+  publicId: true,
+  email: true,
+  name: true,
+  createdAt: true,
+  updatedAt: true,
+} as const
+
+export const userCompleteSelect = {
+  ...userSafeSelect,
+  deletedAt: true,
+  password: false,
+} as const
+
+export type UserSafe = Prisma.UserGetPayload<{
+  select: typeof userSafeSelect
+}>
+
+export type UserComplete = Prisma.UserGetPayload<{
+  select: typeof userCompleteSelect
+}>
+
+
+export type JWTPayload = {
+  publicId: string
+  email: string
+  iat?: number
+  exp?: number
+}
+
+
+export type RegisterInput = z.infer<typeof registerSchema>
+export type LoginInput = z.infer<typeof loginSchema>
+
+
+export interface ApiResponse<T> {
+  success: true
+  data: T
+}
+
+export interface ApiError {
+  success: false
+  error: string
+  details?: Record<string, any>
+}
+
+export type ApiResult<T> = ApiResponse<T> | ApiError
+
+
+export interface AuthResponse {
+  user: UserSafe
+  token: string
+}
+
+// export interface LoginResponse {
+//   user: UserSafe
+//   token: string
+// }
+
+// export interface RegisterResponse {
+//   user: UserSafe
+//   token: string
+// }
+
+export interface UserResponse {
+  user: UserSafe
+}
+
+export interface AllUsersResponse {
+  users: UserSafe[]
+  total: number
+}
+
+export interface DeleteResponse {
+  success: boolean
+  message: string
+}

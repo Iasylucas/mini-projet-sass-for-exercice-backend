@@ -1,28 +1,45 @@
 import { prisma } from "@/config/prisma.js"
 import bcrypt from "bcrypt"
 import jwt from "jsonwebtoken"
-import { RegisterInput,
-         LoginInput,
-         UserSafe,
-         userSafeSelect
-        } 
-from "./auth.types.js"
 import { Prisma } from "@prisma/client"
 import { env } from "@/config/env.js"
+import {
+  RegisterInput,
+  LoginInput,
+  UserSafe,
+  AuthResponse,
+  JWTPayload,
+  userSafeSelect,
+} from "./auth.types.js"
 
-async function verifyIfUserExist(publicId: string) {
-
-    const existingUser = await prisma.user.findUnique({
-        where: { publicId },
+// function to generate token
+function generateToken(payload: JWTPayload): string {
+    return jwt.sign(payload, env.JWT_SECRET, {
+        expiresIn: "7d"
     })
-    if (!existingUser) {
+}
+
+// function to formate userResponse
+function formateUserResponse(user: UserSafe): UserSafe {
+    return user
+}
+
+// function to verify if the user exist
+async function verifyIfUserExists(publicId: string): Promise<UserSafe> {
+    const user = await prisma.user.findUnique({
+        where: { publicId },
+        select: userSafeSelect
+    })
+
+    if (!user) {
         throw new Error("User not found")
     }
 
-    else return existingUser
-
+    return user
 }
 
+
+// SERVICE EXPORT
 export const authService = {
     async register(data : RegisterInput ) {
 
