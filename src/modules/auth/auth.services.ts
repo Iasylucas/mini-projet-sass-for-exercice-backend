@@ -172,6 +172,6 @@ export const authService = {
         return { 
             success: true,
             message: "User deleted successfully"
-        }
+        } 
     }
 }

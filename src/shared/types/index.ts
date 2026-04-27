@@ -53,7 +53,6 @@ export interface ApiError {
 
 export type ApiResult<T> = ApiResponse<T> | ApiError
 
-
 export interface AuthResponse {
   user: UserSafe
   token: string
