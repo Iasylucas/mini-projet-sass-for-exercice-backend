@@ -28,7 +28,7 @@ export async function register( req: Request, res: Response<ApiResult<AuthRespon
 }
 
 // login controller
-async function login( req: Request, res: Response<ApiResult<AuthResponse>> ) {
+export async function login( req: Request, res: Response<ApiResult<AuthResponse>> ) {
     const result = loginSchema.safeParse(req.body)
 
     if(!result.success) {
@@ -52,7 +52,7 @@ async function login( req: Request, res: Response<ApiResult<AuthResponse>> ) {
 }
 
 // get connected user by public id
-async function getMe( req: Request, res:  Response<ApiResult<UserResponse>> ) {
+export async function getMe( req: Request, res:  Response<ApiResult<UserResponse>> ) {
     const publicId = req.user?.publicId
 
     if(!publicId) {
@@ -70,7 +70,7 @@ async function getMe( req: Request, res:  Response<ApiResult<UserResponse>> ) {
 }
 
 // get all user
-async function getAllUsers( req: Request, res:  Response<ApiResult<AllUsersResponse>>) {
+export async function getAllUsers( req: Request, res:  Response<ApiResult<AllUsersResponse>>) {
     const users = await authService.getAllUsers();
     return res.json({
     success: true,
@@ -79,7 +79,7 @@ async function getAllUsers( req: Request, res:  Response<ApiResult<AllUsersRespo
 }
 
 // get user by publicId
-async function getUserById( req: Request, res: Response<ApiResult<UserResponse>> ) {
+export async function getUserById( req: Request, res: Response<ApiResult<UserResponse>> ) {
     const { publicId } = req.params as { publicId: string }
 
     const user = await authService.getUserByPublicId(publicId);
@@ -90,7 +90,7 @@ async function getUserById( req: Request, res: Response<ApiResult<UserResponse>>
 }
 
 // update the name of an user
-async function updateUserName( req: Request, res: Response<ApiResult<UserResponse>> ) {
+export async function updateUserName( req: Request, res: Response<ApiResult<UserResponse>> ) {
     const { publicId } = req.params as { publicId: string}
     const { name } = req.body
 
@@ -110,7 +110,7 @@ async function updateUserName( req: Request, res: Response<ApiResult<UserRespons
 }
 
 // delete a user
-async function deleteUser( req: Request, res: Response<ApiResult<DeleteResponse>> ) {
+export async function deleteUser( req: Request, res: Response<ApiResult<DeleteResponse>> ) {
     const { publicId } = req.params as { publicId: string}
 
         const result = await authService.deleteUser(publicId);
