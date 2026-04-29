@@ -16,9 +16,9 @@
 //   ApiResult
 // } from "@/shared/types/index.js"
 
-import { Prisma } from "@prisma/client";
+import { Prisma } from "@/generated/prisma/client";
+import { loginSchema, registerSchema } from "@/modules/auth/auth.schema.js";
 import { z } from "zod";
-import { registerSchema, loginSchema } from "@/modules/auth/auth.schema.js";
 
 export const userSafeSelect = {
   publicId: true,

@@ -24,6 +24,8 @@ export function authMiddleware(
     req.user = decoded;
     next();
   } catch {
-    return res.status(401).json({ error: "Unauthorized" });
+    return res
+      .status(401)
+      .json({ error: "Unauthorized: Invalid or expired token" });
   }
 }

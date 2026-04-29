@@ -16,7 +16,7 @@ import {
 // function to generate token
 function generateToken(payload: JWTPayload): string {
   return jwt.sign(payload, env.JWT_SECRET, {
-    expiresIn: "7d",
+    expiresIn: "1h",
   });
 }
 
