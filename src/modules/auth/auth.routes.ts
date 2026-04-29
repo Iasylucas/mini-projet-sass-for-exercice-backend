@@ -1,28 +1,32 @@
 // modules/auth/auth.routes.ts
-import { Router, type Router as ExpressRouter } from "express";
-import { catchAsync } from "@/utils/catchAsync.js";
 import { authMiddleware } from "@/middlewares/auth.middleware.js";
+import { catchAsync } from "@/utils/catchAsync.js";
+import { Router, type Router as ExpressRouter } from "express";
 import {
-    register,
-    login,
-    getMe,
-    getAllUsers,
-    getUserById,
-    updateUserName,
-    deleteUser,
+  deleteUser,
+  getAllUsers,
+  getMe,
+  getUserById,
+  login,
+  register,
+  updateUserName,
 } from "./auth.controller.js";
 
-const router: ExpressRouter = Router();
+const authRouter: ExpressRouter = Router();
 
 // Public routes
-router.post("/register", catchAsync(register));
-router.post("/login", catchAsync(login));
+authRouter.post("/register", catchAsync(register));
+authRouter.post("/login", catchAsync(login));
 
 // Protected routes
-router.get("/me", authMiddleware, catchAsync(getMe));
-router.get("/users", authMiddleware, catchAsync(getAllUsers));
-router.get("/users/:publicId", authMiddleware, catchAsync(getUserById));
-router.patch("/users/:publicId", authMiddleware, catchAsync(updateUserName));
-router.delete("/users/:publicId", authMiddleware, catchAsync(deleteUser));
+authRouter.get("/me", authMiddleware, catchAsync(getMe));
+authRouter.get("/users", authMiddleware, catchAsync(getAllUsers));
+authRouter.get("/users/:publicId", authMiddleware, catchAsync(getUserById));
+authRouter.patch(
+  "/users/:publicId",
+  authMiddleware,
+  catchAsync(updateUserName),
+);
+authRouter.delete("/users/:publicId", authMiddleware, catchAsync(deleteUser));
 
-export default router;
+export default authRouter;

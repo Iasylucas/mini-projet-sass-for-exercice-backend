@@ -1,11 +1,19 @@
+<<<<<<< HEAD
 import express, { Application } from "express"
 import cors from "cors"
 // import helmet from "helmet"
 import { errorMiddleware } from "@/middlewares/error.middleware.js"
 import authRoutes from "@/modules/auth/auth.routes.js"
+=======
+import cors from "cors";
+import express, { Application } from "express";
+import { errorMiddleware } from "./middlewares/error.middleware.js";
+import { router } from "./routes.js";
+>>>>>>> rescue-branch
 
-export const app: Application = express()
+export const app: Application = express();
 
+<<<<<<< HEAD
 // Middlewares globaux
 // app.use(helmet())
 app.use(cors())
@@ -24,3 +32,15 @@ app.get("/health", (req, res) => {
 app.use(errorMiddleware)
 
 export default app
+=======
+// global middleware
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Routes
+app.use(router);
+
+// Error middleware
+app.use(errorMiddleware);
+>>>>>>> rescue-branch
