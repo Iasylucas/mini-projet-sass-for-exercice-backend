@@ -33,3 +33,14 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdWJsaWNJZCI6Ijc1Z
 {
   "name": "Goergi from dilavie"
 }
+
+### delete user
+DELETE {{baseUrl}}/users/af24bc4c-8020-4cb5-9f1f-b015e2e8d508
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdWJsaWNJZCI6Ijc1ZjA4NDU5LTE0NTAtNDNjNi04YzA2LWQzZmU0ZDJlY2UzOSIsImVtYWlsIjoibHVmZnlAZ21haWwuY29tIiwiaWF0IjoxNzc3NTI0NDE4LCJleHAiOjE3Nzc1MjgwMTh9.XzgTQN0XqRkwBsKEfuwF2cW7CtY1Kfy1HuhJGVwUmiQ
+
+
+###Get all users
+GET {{baseUrl}}/users/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdWJsaWNJZCI6Ijc1ZjA4NDU5LTE0NTAtNDNjNi04YzA2LWQzZmU0ZDJlY2UzOSIsImVtYWlsIjoibHVmZnlAZ21haWwuY29tIiwiaWF0IjoxNzc3NTI0NDE4LCJleHAiOjE3Nzc1MjgwMTh9.XzgTQN0XqRkwBsKEfuwF2cW7CtY1Kfy1HuhJGVwUmiQ

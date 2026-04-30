@@ -1,6 +1,6 @@
-import authRouter from "@/modules/auth/auth.routes.js";
+import { authRoutes } from "@/modules/auth";
 import { Router } from "express";
 
 export const router: Router = Router();
 
-router.use("/api/auth/", authRouter);
+router.use("/api/auth/", authRoutes);

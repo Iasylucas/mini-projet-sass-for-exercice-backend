@@ -1,13 +1,13 @@
 // modules/auth/index.ts
-export { default as authRoutes } from "./auth.routes.js";
-export { authService } from "./auth.services.js";
 export { authRepository } from "./auth.repository.js";
-export { registerSchema, loginSchema } from "./auth.schema.js";
+export { default as authRoutes } from "./auth.routes.js";
+export { loginSchema, registerSchema } from "./auth.schema.js";
+export { authService } from "./auth.services.js";
 export type {
-    RegisterInput,
-    LoginInput,
-    AuthResponse,
-    JWTPayload,
-    UserSafe,
-    DeleteResponse
+  AuthResponse,
+  DeleteResponse,
+  JWTPayload,
+  LoginInput,
+  RegisterInput,
+  UserSafe,
 } from "./auth.types.js";
