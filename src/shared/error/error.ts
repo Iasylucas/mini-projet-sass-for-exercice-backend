@@ -38,7 +38,6 @@ export class InternalServerError extends AppError {
   }
 }
 
-// shared/error/error.ts
 export class BadRequestError extends AppError {
   constructor(message: string) {
     super(message, 400);
