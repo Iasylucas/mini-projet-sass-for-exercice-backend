@@ -1,25 +1,46 @@
-// shared/errors.ts
 export class AppError extends Error {
-    constructor(message: string, public statusCode: number) {
-        super(message);
-        this.name = this.constructor.name;
-    }
+  constructor(
+    message: string,
+    public statusCode: number,
+  ) {
+    super(message);
+    this.name = this.constructor.name;
+  }
 }
 
 export class NotFoundError extends AppError {
-    constructor(message: string) {
-        super(message, 404);
-    }
+  constructor(message: string) {
+    super(message, 404);
+  }
 }
 
 export class ConflictError extends AppError {
-    constructor(message: string) {
-        super(message, 409);
-    }
+  constructor(message: string) {
+    super(message, 409);
+  }
 }
 
 export class UnauthorizedError extends AppError {
-    constructor(message: string) {
-        super(message, 401);
-    }
+  constructor(message: string) {
+    super(message, 401);
+  }
+}
+
+export class ForbiddenError extends AppError {
+  constructor(message: string) {
+    super(message, 403);
+  }
+}
+
+export class InternalServerError extends AppError {
+  constructor(message: string) {
+    super(message, 500);
+  }
+}
+
+// shared/error/error.ts
+export class BadRequestError extends AppError {
+  constructor(message: string) {
+    super(message, 400);
+  }
 }
