@@ -1,6 +1,15 @@
 // modules/auth/auth.service.ts
 import { env } from "@/config/env.js";
+import { AUTH_ERRORS } from "@/constants/errorMessage.js";
 import { Prisma } from "@/generated/prisma/client";
+import {
+  BadRequestError,
+  ConflictError,
+  ForbiddenError,
+  InternalServerError,
+  NotFoundError,
+  UnauthorizedError,
+} from "@/shared/error/error.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { authRepository } from "./auth.repository.js";
@@ -23,9 +32,7 @@ function generateToken(payload: JWTPayload): string {
 // function to verify if the user exists
 async function verifyIfUserExists(publicId: string): Promise<UserSafe> {
   const user = await authRepository.findUserByPublicId(publicId);
-  if (!user) {
-    throw new Error("User not found");
-  }
+  if (!user) throw new NotFoundError(AUTH_ERRORS.USER_NOT_FOUND);
   return user;
 }
 
@@ -39,11 +46,9 @@ export const authService = {
 
     if (existingUser) {
       if (existingUser.deletedAt) {
-        throw new Error(
-          "This account was deleted. Contact support to reactivate it.",
-        );
+        throw new ForbiddenError(AUTH_ERRORS.ACCOUNT_DELETED);
       }
-      throw new Error("Email already exists");
+      throw new ConflictError(AUTH_ERRORS.EMAIL_EXISTS);
     }
 
     const hashedPassword = await bcrypt.hash(data.password, 12);
@@ -66,9 +71,9 @@ export const authService = {
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === "P2002"
       ) {
-        throw new Error("Email already exists");
+        throw new ConflictError(AUTH_ERRORS.EMAIL_EXISTS);
       }
-      throw new Error("Failed to create user");
+      throw new InternalServerError(AUTH_ERRORS.FAILED_CREATION);
     }
   },
 
@@ -77,16 +82,16 @@ export const authService = {
     const user = await authRepository.findUserByEmail(data.email);
 
     if (!user) {
-      throw new Error("Invalid email or password");
+      throw new UnauthorizedError(AUTH_ERRORS.INVALID_CREDENTIALS);
     }
 
     if (user.deletedAt) {
-      throw new Error("Account has been deleted");
+      throw new ForbiddenError(AUTH_ERRORS.ACCOUNT_DELETED);
     }
 
     const isValidPassword = await bcrypt.compare(data.password, user.password);
     if (!isValidPassword) {
-      throw new Error("Invalid email or password");
+      throw new UnauthorizedError(AUTH_ERRORS.INVALID_CREDENTIALS);
     }
 
     const token = generateToken({
@@ -124,7 +129,7 @@ export const authService = {
     await verifyIfUserExists(publicId);
 
     if (!data.name) {
-      throw new Error("Name is required");
+      throw new BadRequestError(AUTH_ERRORS.REQUIRED_NAME);
     }
 
     return authRepository.updateUserName(publicId, data.name);
