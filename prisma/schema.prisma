@@ -28,6 +28,7 @@ model Task {
   id        Int       @id @default(autoincrement())
   publicId  String    @unique @default(uuid())
   title     String
+  content   String?
   done      Boolean   @default(false)
   userId    Int
   user      User      @relation(fields: [userId], references: [id])

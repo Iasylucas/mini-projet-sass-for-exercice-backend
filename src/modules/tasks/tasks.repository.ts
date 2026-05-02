@@ -1,0 +1,52 @@
+import { prisma } from "@/config/prisma.js";
+import { TaskSafe, taskSafeSelect } from "./tasks.types";
+
+export const taskRepository = {
+  // create task
+  async createTask(
+    userId: number,
+    data: { title: string; content: string },
+  ): Promise<TaskSafe> {
+    return prisma.task.create({
+      data: {
+        title: data.title,
+        content: data.content,
+        userId,
+      },
+      select: taskSafeSelect,
+    });
+  },
+  // find by publicId
+  async findByPublicId(publicId: string): Promise<TaskSafe | null> {
+    return prisma.task.findUnique({
+      where: { publicId },
+      select: taskSafeSelect,
+    });
+  },
+  // find all by userId
+  async findAllByUserId(userId: number) {
+    return prisma.task.findMany({
+      where: { userId },
+      select: taskSafeSelect,
+      orderBy: { createdAt: "desc" },
+    });
+  },
+  // update task
+  async updateTask(
+    publicId: string,
+    data: { title?: string; content?: string; done?: boolean },
+  ): Promise<TaskSafe> {
+    return prisma.task.update({
+      where: { publicId },
+      data,
+      select: taskSafeSelect,
+    });
+  },
+  // delete task
+  async deleteTask(publicId: string): Promise<TaskSafe> {
+    return prisma.task.delete({
+      where: { publicId },
+      select: taskSafeSelect,
+    });
+  },
+};
