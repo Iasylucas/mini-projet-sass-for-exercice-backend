@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:5000/api/auth
-
+@UrlTasks = http://localhost:5000/api/tasks
 ### Test Register
 POST {{baseUrl}}/register
 Content-Type: application/json
@@ -16,7 +16,7 @@ POST {{baseUrl}}/login
 Content-Type: application/json
 
 {
-  "email": "luffy@gmail.com",
+  "email": "nefertari@gmail.com",
   "password": "zmcapital4+"
 }
 
@@ -44,3 +44,12 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdWJsaWNJZCI6Ijc1Z
 GET {{baseUrl}}/users/
 Content-Type: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdWJsaWNJZCI6Ijc1ZjA4NDU5LTE0NTAtNDNjNi04YzA2LWQzZmU0ZDJlY2UzOSIsImVtYWlsIjoibHVmZnlAZ21haWwuY29tIiwiaWF0IjoxNzc3NjU3MzQ5LCJleHAiOjE3Nzc2NjA5NDl9.I3cxkm9Ff6E5Otl1wVX-jEa1cQ5hn9GcU9Ghtz0-Zwo
+
+#############################"tasks test"
+DELETE {{UrlTasks}}/09025090-6a13-4e99-8c74-c16de00cbe0e
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwicHVibGljSWQiOiJlYWM0OGU2ZC01MTk3LTRmOGEtOWJhMy0wNjY1YTRjYWU1MjIiLCJlbWFpbCI6Im5lZmVydGFyaUBnbWFpbC5jb20iLCJpYXQiOjE3Nzc4MDcxMTMsImV4cCI6MTc3NzgxMDcxM30.2oBcw2fEOSMXLsbKu399DSWrIDd9-zOn3fhU9ZXldyo
+Content-Type: application/json
+
+{
+  "title": "try this task"
+}
