@@ -1,4 +1,3 @@
-// modules/auth/auth.routes.ts
 import { authMiddleware } from "@/middlewares/auth.middleware.js";
 import { catchAsync } from "@/utils/catchAsync.js";
 import { Router, type Router as ExpressRouter } from "express";
