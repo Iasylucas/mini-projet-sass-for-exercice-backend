@@ -1,7 +1,11 @@
 // modules/auth/auth.repository.ts
 import { prisma } from "@/config/prisma.js";
 import "dotenv/config";
-import { userSafeSelect, type UserSafe } from "./auth.types.js";
+import {
+  userSafeSelect,
+  userSelectWithId,
+  type UserSafe,
+} from "./auth.types.js";
 
 export const authRepository = {
   async findUserByEmailWithDeleted(email: string) {
@@ -31,7 +35,7 @@ export const authRepository = {
         password: data.password,
         name: data.name,
       },
-      select: userSafeSelect,
+      select: userSelectWithId,
     });
   },
 

@@ -60,6 +60,7 @@ export const authService = {
       });
 
       const token = generateToken({
+        id: user.id,
         publicId: user.publicId,
         email: user.email,
       });
@@ -94,6 +95,7 @@ export const authService = {
     }
 
     const token = generateToken({
+      id: user.id,
       publicId: user.publicId,
       email: user.email,
     });

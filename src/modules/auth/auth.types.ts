@@ -34,6 +34,11 @@ export const userCompleteSelect = {
   password: false,
 } as const;
 
+export const userSelectWithId = {
+  id: true,
+  ...userSafeSelect,
+} as const;
+
 export type UserSafe = Prisma.UserGetPayload<{
   select: typeof userSafeSelect;
 }>;
@@ -42,7 +47,12 @@ export type UserComplete = Prisma.UserGetPayload<{
   select: typeof userCompleteSelect;
 }>;
 
+export type UserWithId = Prisma.UserGetPayload<{
+  select: typeof userSelectWithId;
+}>;
+
 export type JWTPayload = {
+  id: number;
   publicId: string;
   email: string;
   iat?: number;
