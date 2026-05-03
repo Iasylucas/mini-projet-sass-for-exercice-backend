@@ -10,7 +10,6 @@ import {
   AllTasksResponse,
   CreateTaskInput,
   DeleteResponse,
-  SingleTaskResponse,
   TaskSafe,
   UpdateTaskInput,
 } from "./tasks.types";
@@ -25,13 +24,10 @@ async function verifyIfTaskExist(publicId: string): Promise<TaskSafe> {
 // SERVICE EXPORT
 export const taskService = {
   // create a task
-  async createTask(
-    userId: number,
-    data: CreateTaskInput,
-  ): Promise<SingleTaskResponse> {
+  async createTask(userId: number, data: CreateTaskInput): Promise<TaskSafe> {
     try {
       const task = await taskRepository.createTask(userId, data);
-      return { task };
+      return task;
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -53,11 +49,11 @@ export const taskService = {
   async findTaskByPublicId(
     userId: number,
     publicId: string,
-  ): Promise<SingleTaskResponse> {
+  ): Promise<TaskSafe> {
     const task = await verifyIfTaskExist(publicId);
     if (userId !== task.userId)
       throw new UnauthorizedError(TASK_ERRORS.UNAUTHORIZED);
-    return { task };
+    return task;
   },
   // find all tasks of an user
   async getUserTasks(userId: number): Promise<AllTasksResponse> {
@@ -69,15 +65,15 @@ export const taskService = {
   },
   // update a task
   async updateTask(
-    publicId: string,
     userId: number,
+    publicId: string,
     data: UpdateTaskInput,
-  ): Promise<SingleTaskResponse> {
+  ): Promise<TaskSafe> {
     const task = await verifyIfTaskExist(publicId);
     if (task.userId !== userId)
       throw new UnauthorizedError(TASK_ERRORS.UNAUTHORIZED);
     const updatedTask = await taskRepository.updateTask(publicId, data);
-    return { task: updatedTask };
+    return updatedTask;
   },
   // delete task
   async deleteTask(publicId: string, userId: number): Promise<DeleteResponse> {
@@ -86,7 +82,6 @@ export const taskService = {
       throw new UnauthorizedError(TASK_ERRORS.UNAUTHORIZED);
     await taskRepository.deleteTask(publicId);
     return {
-      success: true,
       message: "Task deleted successfully",
     };
   },

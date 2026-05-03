@@ -1,6 +1,6 @@
 import { Prisma } from "@/generated/prisma/client";
+import { loginSchema, registerSchema } from "@/modules/auth/auth.schema.js";
 import { z } from "zod";
-import { registerSchema, loginSchema } from "@/modules/auth/auth.schema.js";
 
 export const userSafeSelect = {
   publicId: true,
@@ -25,6 +25,7 @@ export type UserComplete = Prisma.UserGetPayload<{
 }>;
 
 export type JWTPayload = {
+  id: number;
   publicId: string;
   email: string;
   iat?: number;

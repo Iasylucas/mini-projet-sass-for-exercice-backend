@@ -54,6 +54,5 @@ export interface AllTasksResponse {
 }
 
 export interface DeleteResponse {
-  success: boolean;
   message: string;
 }
