@@ -1,4 +1,3 @@
-// modules/auth/auth.service.ts
 import { env } from "@/config/env.js";
 import { AUTH_ERRORS } from "@/constants/errorMessage.js";
 import { Prisma } from "@/generated/prisma/client";

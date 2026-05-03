@@ -4,6 +4,7 @@ import { createTaskSchema, updateTaskSchema } from "./tasks.schema";
 
 export const taskSafeSelect = {
   publicId: true,
+  userId: true,
   title: true,
   content: true,
   done: true,

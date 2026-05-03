@@ -17,4 +17,5 @@ export const TASK_ERRORS = {
   FAILED_CREATION: "Failed to create task",
   FAILED_UPDATE: "Failed to update task",
   FAILED_DELETE: "Failed to delete task",
+  EXISTING_TASK: "Task with this ID already exists",
 } as const;

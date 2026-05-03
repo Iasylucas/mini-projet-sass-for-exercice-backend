@@ -5,7 +5,7 @@ export const taskRepository = {
   // create task
   async createTask(
     userId: number,
-    data: { title: string; content: string },
+    data: { title: string; content?: string },
   ): Promise<TaskSafe> {
     return prisma.task.create({
       data: {
@@ -17,14 +17,14 @@ export const taskRepository = {
     });
   },
   // find by publicId
-  async findByPublicId(publicId: string): Promise<TaskSafe | null> {
+  async findTaskByPublicId(publicId: string): Promise<TaskSafe | null> {
     return prisma.task.findUnique({
       where: { publicId },
       select: taskSafeSelect,
     });
   },
-  // find all by userId
-  async findAllByUserId(userId: number) {
+  // find all tasks by userId
+  async findAllByUserId(userId: number): Promise<TaskSafe[]> {
     return prisma.task.findMany({
       where: { userId },
       select: taskSafeSelect,
@@ -47,6 +47,12 @@ export const taskRepository = {
     return prisma.task.delete({
       where: { publicId },
       select: taskSafeSelect,
+    });
+  },
+  // count task of an user
+  async countByUserId(userId: number): Promise<number> {
+    return prisma.task.count({
+      where: { userId },
     });
   },
 };
