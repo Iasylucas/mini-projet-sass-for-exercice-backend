@@ -1,5 +1,6 @@
+import { sendValidationError } from "@/utils/validationError.js";
 import { Request, Response } from "express";
-import { loginSchema, registerSchema } from "./auth.schema.js";
+import { loginSchema, registerSchema, updateInput } from "./auth.schema.js";
 import { authService } from "./auth.services.js";
 import {
   AllUsersResponse,
@@ -43,16 +44,7 @@ export async function login(
   const result = loginSchema.safeParse(req.body);
 
   if (!result.success) {
-    const details = result.error.issues.map((err) => ({
-      field: err.path.join("."),
-      message: err.message,
-    }));
-
-    return res.status(400).json({
-      success: false,
-      error: "validation failed",
-      details,
-    });
+    return sendValidationError(res, result.error);
   }
 
   const { user, token } = await authService.login(result.data);
@@ -116,6 +108,10 @@ export async function updateUserName(
 ) {
   const { publicId } = req.params as { publicId: string };
   const { name } = req.body;
+  const result = updateInput.safeParse(name);
+  if (!result.success) {
+    return sendValidationError(res, result.error);
+  }
 
   if (!name || typeof name !== "string" || name.trim().length < 2) {
     return res.status(400).json({
